@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="am">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>አልሁዳ የመምህራን ገጽ</title>
+<meta name="claude:search" content="የመምህራን የዕለት ሥራ ገጽ፦ የተማሪ መገኘት፣ የውጤት መዝገብ፣ የክፍለ ጊዜ ፕሮግራም እና ማስታወሻ። A teacher tool for attendance, gradebook, timetable and notes in Amharic.">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef3f1;--card:#fff;--ink:#14302b;--line:#bfd2cc;--main:#0d6b5a;--on:#fff;--bad:#b3362b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1d1a;--card:#172925;--ink:#e4f0ec;--line:#35524a;--main:#5cc7ac;--on:#08201a;--bad:#ff8d80;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0f1d1a;--card:#172925;--ink:#e4f0ec;--line:#35524a;--main:#5cc7ac;--on:#08201a;--bad:#ff8d80;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Noto Sans Ethiopic',sans-serif}
+main{max-width:760px;margin:auto;padding:16px}
+h1{font-size:1.6rem;margin:4px 0;border-bottom:4px double var(--main)}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+button,input,select,textarea{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:8px}
+button{cursor:pointer}
+button.on{background:var(--main);color:var(--on);border-color:var(--main)}
+.row{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.row input{flex:1;min-width:140px}
+.wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;background:var(--card)}
+td,th{border:1px solid var(--line);padding:5px;text-align:left;white-space:nowrap}
+td input{border:0;width:100%;min-width:64px}
+textarea{width:100%;min-height:240px}
+.absent{background:var(--bad);color:var(--card)}
+:root{--bg:#f6f3ff;--card:#fff;--ink:#241b4a;--line:#d9d0f5;--main:#5b3fd1;--on:#fff;--bad:#c2325a}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#141026;--card:#201a3a;--ink:#efeaff;--line:#43386b;--main:#b7a3ff;--on:#1b1238;--bad:#ff8fae}}
+:root[data-theme=dark]{--bg:#141026;--card:#201a3a;--ink:#efeaff;--line:#43386b;--main:#b7a3ff;--on:#1b1238;--bad:#ff8fae}
+h1{background:linear-gradient(120deg,#4327b5,#0d8a8a);color:#fff;border:0;border-bottom:5px solid #f2b84b;border-radius:16px;padding:16px;text-align:center}
+button,input,select,textarea{border-radius:12px}
+nav button{border-radius:99px}
+th{background:var(--line)}
+.msg{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin:6px 0;white-space:pre-wrap}
+body{background-image:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300' font-size='44' opacity='.4'><text x='15' y='55'>📚</text><text x='165' y='45'>🎨</text><text x='90' y='125'>🎭</text><text x='235' y='135'>🎵</text><text x='20' y='205'>✏️</text><text x='160' y='215'>🌍</text><text x='80' y='285'>🔬</text><text x='235' y='280'>⭐</text></svg>"),linear-gradient(160deg,rgba(91,63,209,.22),rgba(13,138,138,.2),rgba(242,184,75,.25));background-attachment:fixed;min-height:100vh}
+#login,#app{background:color-mix(in srgb,var(--card) 88%,transparent);border-radius:18px;padding:12px;margin-top:10px;box-shadow:0 8px 24px rgba(40,20,100,.18)}
+#login:empty{display:none}
+:root:root:root{--card:#fff;--ink:#241b4a;--line:#d9d0f5;--main:#5b3fd1;--on:#fff;--bg:#d9ccff;--bad:#c2325a;color-scheme:light}
+body{background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300' font-size='44' opacity='.4'><text x='15' y='55'>📚</text><text x='165' y='45'>🎨</text><text x='90' y='125'>🎭</text><text x='235' y='135'>🎵</text><text x='20' y='205'>✏️</text><text x='160' y='215'>🌍</text><text x='80' y='285'>🔬</text><text x='235' y='280'>⭐</text></svg>"),linear-gradient(160deg,#c9b8ff,#a6e3dc,#ffd98a) fixed;background-size:300px 300px,cover;animation:move 18s linear infinite;color:var(--ink)}
+#login,#app{background:rgba(255,255,255,.86)}
+@keyframes move{from{background-position:0 0,0 0}to{background-position:300px -600px,0 0}}
+@media(prefers-reduced-motion:reduce){body{animation:none}}
+</style>
+</head>
+<body>
+<main>
+<h1>አልሁዳ የመምህራን ገጽ</h1>
+<div id="date"></div>
+<div id="login"></div><div id="app" hidden><div class="row"><b id="who"></b><button id="out">ውጣ</button></div><nav id="nav"></nav>
+<div id="view"></div></div>
+<p><small>መረጃው የሚቀመጠው በዚህ ስልክ/ኮምፒውተር ብሮውዘር ላይ ብቻ ነው።</small></p>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let KEY='new-alhuda',D;
+function load(){
+D={classes:{},cur:'',time:{},notes:''};
+try{D=Object.assign(D,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+'1A,1B,1C,2A,2B,2C,3A,3B,4A,4B,5A,5B,6A,6B,7A,7B,8A'.split(',').forEach(k=>D.classes[k]=D.classes[k]||[]);D.cur=D.cur||'1A';
+D.classes['7B']=D.classes['7B']||[];
+}
+load();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){$('date').textContent='መረጃው አልተቀመጠም'}};
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const n=new Date(),today=[n.getFullYear(),n.getMonth()+1,n.getDate()].map(x=>String(x).padStart(2,'0')).join('-');
+let tab='መገኘት',day=today;
+$('date').textContent='ዛሬ፦ '+n.toLocaleDateString('am-ET',{weekday:'long',year:'numeric',month:'long',day:'numeric',calendar:'gregory'});
+const marks=['ፈተና 1 (20)','ፈተና 2 (20)','ተግባር (20)','ማጠቃለያ (40)'],max=[20,20,20,40];
+function classBar(){
+ return `<div class="row"><select id="sel" aria-label="ክፍል">${Object.keys(D.classes).sort().map(c=>`<option ${c===D.cur?'selected':''}>${esc(c)}</option>`).join('')}</select><input id="nc" placeholder="አዲስ ክፍል (ለምሳሌ 7A)"><button id="ac">ክፍል ጨምር</button></div>`+
+ (D.cur?`<div class="row"><textarea id="ns" style="min-height:60px" placeholder="የተማሪ ስሞች፣ በየመስመሩ አንድ"></textarea><button id="as">ተማሪ ጨምር</button></div>`:'<p>ለመጀመር ክፍል ይጨምሩ።</p>');
+}
+const roomOf=()=>KEY==='new-alhuda'?'':(users()[$('who').textContent]||{}).room||'';
+const roomOpts=v=>['',...Object.keys(D.classes).sort()].map(c=>`<option value="${esc(c)}" ${c===v?'selected':''}>${c?esc(c):'ስም ጠሪ አይደለም'}</option>`).join('');
+document.addEventListener('change',e=>{const n=e.target.dataset.room;if(n===undefined||KEY!=='new-alhuda')return;const u=users();u[n].room=e.target.value;saveUsers(u)});
+function draw(){
+ const rm=roomOf();if(rm&&tab==='መገኘት'){D.cur=rm;D.classes[rm]=D.classes[rm]||[]}
+ $('nav').innerHTML=['መገኘት','ውጤት','ፕሮግራም','ማስታወሻ',...KINDS,'ተግባቦት','ዐረብኛ',...(KEY==='new-alhuda'||roomOf()?['ማጠቃለያ']:[]),...(KEY==='new-alhuda'?['መምህራን']:[])].map(t=>`<button class="${t===tab?'on':''}" data-t="${t}">${t}</button>`).join('');
+ const S=D.classes[D.cur]||[];let h='';
+ if(tab==='መገኘት'){
+  h=classBar()+`<div class="row"><input type="date" id="day" value="${day}"></div>`;
+  if(S.length)h+=`<p>ቀሪ፦ ${S.filter(s=>s.a[day]).length} / ${S.length}። ቀሪ ተማሪን ለመመዝገብ ይንኩ።</p><div class="wrap"><table><tr><th>ስም<th>ዛሬ<th>ጠቅላላ ቀሪ<th></tr>${S.map((s,i)=>`<tr><td>${esc(s.name)}<td><button data-a="${i}" class="${s.a[day]?'absent':''}">${s.a[day]?'ቀሪ':'ተገኝቷል'}</button><td>${Object.values(s.a).filter(Boolean).length}<td><button data-x="${i}">${s.del?'እርግጠኛ?':'አጥፋ'}</button></tr>`).join('')}</table></div>`;
+ }else if(tab==='ውጤት'){
+  h=classBar();
+  if(S.length)h+=`<div class="wrap"><table><tr><th>ስም${marks.map(m=>`<th>${m}`).join('')}<th>ድምር<th>ደረጃ<th>ሁኔታ</tr>${S.map((s,i)=>`<tr><td>${esc(s.name)}${max.map((m,j)=>`<td><input type="number" min="0" max="${m}" data-m="${i},${j}" value="${esc(s.m[j])}">`).join('')}<td id="t${i}">${total(s)}<td id="r${i}"><td id="p${i}"></tr>`).join('')}</table></div>`;
+ }else if(tab==='ፕሮግራም'){
+  h=`<div class="wrap"><table><tr><th>ክ/ጊዜ${['ሰኞ','ማክሰኞ','ረቡዕ','ሐሙስ','ዓርብ'].map((d,j)=>`<th ${n.getDay()===j+1?'style="background:var(--main);color:var(--on)"':''}>${d}`).join('')}</tr>${[1,2,3,4,5,6].map(p=>`<tr><th>${p}${[0,1,2,3,4].map(j=>`<td><input data-p="${p}-${j}" value="${esc(D.time[p+'-'+j])}" aria-label="ክፍለ ጊዜ ${p}">`).join('')}</tr>`).join('')}</table></div>`;
+  h+=school();
+ }else h=`<textarea id="notes" placeholder="የትምህርት ዕቅድ፣ የሚታወሱ ጉዳዮች…">${esc(D.notes)}</textarea>`;
+ if((tab==='ውጤት'||tab==='መገኘት')&&S.length)h=h.replace('<div class="wrap">','<p id="sum"></p><div class="row"><button id="xl">ወደ ኤክሴል አውርድ</button></div><div class="wrap">');
+ if(tab==='ማስታወሻ')h+='<div class="row"><button id="bk">ሙሉ መረጃ ቅጂ አውርድ</button><label>ቅጂ መልስ፦ <input type="file" id="rs" accept=".json"></label></div><p id="msg"></p>';
+ if(KINDS.includes(tab))h=docsView();
+ if(tab==='መምህራን'&&KEY==='new-alhuda')h=teachersView();
+ if(tab==='ተግባቦት')h=commView();if(tab==='ዐረብኛ')h=arView();if(tab==='ማጠቃለያ')h=sumView();if(tab==='ውጤት'&&(D.classes[D.cur]||[]).length)h+=sendRow();
+ $('view').innerHTML=h;if(KINDS.includes(tab))showFiles();if(tab==='መገኘት'){monthly();if(roomOf()){$('sel').disabled=true;$('nc').hidden=$('ac').hidden=true}}if(tab==='ውጤት')stats();
+}
+const C='1A,1B,1C,2A,2B,2C,3A,3B,4A,4B,5A,5B,6A,6B,7A,7B,8A'.split(',');
+const T=[
+[
+'En 04,አ/ሳ 011,ግብ 015,ሒሳ 07,አማ 01,አ/ሳ 012,ሒሳ 09,En 024,IT 019,አ/ሳ 013,Spok 05,አማ 03,Arb 023,አማ 02,Math 010,Soc 016,G/S 014',
+'ግብ 015,EN 04,አ/ሳ 011,አማ 01,ሒሳ 07,IT 019,Spor 018,አ/ሳ 012,አ/ሳ 013,arb 022,አማ 02,Spok 05,En 06,አ/ሳ 014,Arb 023,Math 010,Soc 016',
+'arb 022,ግብ 015,EN 04,አ/ጥ 020,አ/ሳ 012,ሒሳ 07,EN 05,አማ 03,Spor 018,IT 019,ግብ 013,En 06,ሒሳ 09,Arb 023,Soc 016,አማ 02,PVA 017',
+'አ/ሳ 011,arb 022,አማ 01,አ/ሳ 012,Spor 024,አ/ጥ 020,ግብ 015,IT 019,ሒሳ 08,አማ 03,Math 010,ሒሳ 09,አ/ሳ 014,Spor 018,አማ 02,Arb 023,En 06',
+'አ/ጥ 011,አማ 01,Spok 019,እንግ,EN 04,Spor 024,አማ 03,ሒሳ 09,arb 022,ሒሳ 08,PVA 017,አ/ሳ 013,Spor 018,ግብ 016,G/S 014,En 06,Math 010',
+'አማ 01,ሒሳ 07,arb 022,Spor 024,ሥነ 011,EN 04,አ/ሳ 012,ግብ 015,EN 05,Spor 018,አ/ሳ 013,PVA 017,ግብ 016,ሒሳ 09,En 06,G/S 014,IT 019'],
+[
+'ሒሳ 07,አማ 01,አ/ሳ 011,En 04,arb 022,ግብ 015,PVA 020,ሒሳ 09,አማ 03,EN 05,Arb 023,አ/ሳ 013,En 06,PVA 017,cit 016,CTE 019,Math 010',
+'አማ 01,ሒሳ 07,አ/ጥ 020,ግብ 015,En 04,አ/ሳ 012,ሒሳ 07,arb 022,EN 05,አ/ሳ 013,አማ 02,Arb 023,IT 019,En 06,G/S 014,Math 010,Spor 018',
+'አ/ጥ 020,አ/ሳ 011,ሒሳ 07,arb 022,ግብ 015,En 04,አ/ሳ 012,አማ 03,ሒሳ 08,Spok 05,አ/ሳ 013,ሒሳ 09,PVA 017,IT 019,Math 010,G/S 014,CTZ 016',
+'አ/ሳ 011,IT 019,En 04,ሒሳ 07,እንግ,አማ 01,EN 05,አ/ሳ 012,Spok 05,አማ 03,Spor 018,ግብ 013,አማ 02,አ/ሳ 013,En 06,cit 016,Arb 023',
+'ሥነ 011,አ/ጥ 020,እንግ,አ/ሳ 012,አማ 01,arb 022,አማ 03,EN 024,ግብ 015,ሒሳ 08,ግብ 013,Spor 018,ሒሳ 09,አማ 02,PVA 017,En 06,G/S 014',
+'Spor 024,En 04,አ/ጥ 020,አማ 01,አ/ሳ 012,ሒሳ 07,ሥነ 011,Spor 018,አ/ሳ 013,ግብ 015,EN 05,En 06,አ/ሳ 014,ሒሳ 09,CTE 019,PVA 017,አማ 02'],
+[
+'Spok 019,ግብ 015,En 04,አ/ሳ 012,ሒሳ 07,አ/ጥ 020,arb 022,EN 05,PVA 017,አ/ሳ 013,EN 05,En 06,Spor 018,ሒሳብ 010,አማ 02,cit 016,G/S 014',
+'ግብ 015,En 04,አማ 01,እንግ,አ/ጥ 020,Spor 024,ሥነ 011,አ/ሳ 012,EN 05,አማ 03,ግብ 013,ሒሳብ 09,Arb 023,አማ 02,cit 016,PVA 017,En 06',
+'En 04,አማ 01,ግብ 015,ሥነ 011,አ/ሳ 012,ሒሳ 07,EN 05,Spok 05,አ/ሳ 013,arb 022,ሒሳብ 010,አማ 03,ሒሳብ 09,Spor 018,PVA 017,IT 019,አማ 02',
+'አማ 01,ሒሳ 07,አ/ሳ 011,En 04,Spor 024,አ/ሳ 012,ሒሳ 09,ግብ 015,arb 022,ሒሳ 08,አ/ሳ 013,Spor 018,አማ 02,አ/ሳ 014,IT 019,Soc 016,Math 010',
+'ሒሳ 07,አ/ሳ 011,Spor 024,አ/ጥ 020,እንግ,አማ 01,ግብ 015,ሒሳ 09,ሒሳ 08,EN 05,library,ግብ 013,አ/ሳ 014,En 06,spor 019,አማ 02,cit 016',
+'አ/ሳ 011,Spor 024,ሒሳ 07,Spok 024,አማ 01,En 04,አ/ሳ 012,arb 022,አማ 03,PVA 017,Spok 05,አ/ሳ 013,En 06,arb 023,Soc 016,spor 019,CTE 019'],
+[
+'አማ 01,አ/ሳ 011,ሒሳ 07,አ/ሳ 012,arb 022,En 04,Spor 018,PVA 017,አማ 03,ሒሳ 08,EN 05,አ/ሳ 013,አማ 02,ሒሳ 09,ሒሳ 010,Arb 023,IT 019',
+'IT 019,ሒሳ 07,አ/ሳ 011,አማ 01,En 04,ግብ 015,arb 022,Spor 018,ሒሳ 08,EN 05,Math 010,አማ 03,ሒሳ 09,አ/ሳ 014,Arb 023,En 06,Soc 016',
+'ሒሳ 07,አማ 01,አ/ጥ 020,En 04,ግብ 015,arb 022,አ/ሳ 012,ሥነ 011,EN 05,አማ 03,አ/ሳ 013,IT 019,አ/ሳ 014,En 06,Spor 018,Soc 016,Arb 023',
+'አ/ሳ 011,Spok 01,En 04,ግብ 015,አ/ጥ 020,አማ 01,ሒሳ 09,አ/ሳ 012,አ/ሳ 013,Spok 05,አማ 02,PVA 017,lib,Spok,Soc 016,Math 010,En 06',
+'አ/ጥ 020,Spor 024,አማ 01,ሒሳ 07,አ/ሳ 012,እንግ,አማ 03,ሒሳ 09,Spok 05,library,PVA 017,Spok 05,ግብ 016,አማ 02,En 06,G/S 014,Spor 018',
+'En 04,ሥነ 011,Spor 024,arb 022,ሒሳ 07,አ/ሳ 012,Spok 05,አማ 03,lib,አ/ሳ 013,IT 019,En 06,Spok,ግብ 016,G/S 014,Spor 018,PVA 017'],
+[
+'arb 022,አ/ሳ 011,ሒሳ 07,አ/ሳ 012,En 04,አማ 01,EN 05,PVA 017,ግብ 015,አ/ሳ 013,Spor 018,አማ 03,ሒሳ 09,En 06,IT 019,Math 010,cit 016',
+'Spor 024,አ/ጥ 020,አ/ሳ 011,IT 019,አማ 01,አ/ሳ 012,PVA 017,አማ 03,አ/ሳ 013,ግብ 015,EN 05,Arb 023,አማ 02,ሒሳ 09,cit 016,G/S 014,En 06',
+'ሒሳ 07,En 04,IT 019,አማ 01,አ/ሳ 012,ሥነ 011,Spok 05,EN 05,አማ 03,PVA 017,Arb 023,አ/ሳ 013,En 06,አ/ሳ 014,Math 010,cit 016,አማ 03',
+'En 04,arb 022,አማ 01,ሒሳ 07,IT 019,Spok 024,አ/ሳ 012,ሥነ 011,ሒሳ 08,EN 05,አ/ሳ 013,ሒሳ 09,አ/ሳ 014,PVA 017,አማ 02,En 06,Soc 016',
+'አ/ሳ 011,አ/ጥ 020,arb 022,En 04,Spok 024,ሒሳ 07,IT 019,አ/ሳ 012,Spor 018,ሒሳ 08,Math 010,lib,PVA 017,ግብ 016,En 06,አማ 02,G/S 014',
+'እንግ,እንግ,ሥነ 011,Spor 024,ሒሳ 07,እንግ,አማ 013,Spok 05,PVA 017,Spor 018,አማ 02,ግብ 013,ግብ 016,lib,G/S 014,IT 019,Math 010']];
+let pick='7A';
+function school(){
+ const codes=[...new Set(T.flat().join(',').match(/\d{2,3}/g))].sort();
+ const byCode=!C.includes(pick);
+ const cell=r=>{const a=r.split(',');return byCode?C.filter((c,i)=>a[i].split(' ')[1]===pick).map(c=>c+' '+a[C.indexOf(c)].split(' ')[0]).join(', '):a[C.indexOf(pick)]};
+ return `<h2>የትምህርት ቤቱ ፕሮግራም</h2><div class="row"><select id="pick" aria-label="ክፍል ወይም የመምህር ኮድ"><optgroup label="ክፍል">${C.map(c=>`<option ${c===pick?'selected':''}>${c}</option>`).join('')}</optgroup><optgroup label="የመምህር ኮድ">${codes.map(c=>`<option ${c===pick?'selected':''}>${c}</option>`).join('')}</optgroup></select></div><div class="wrap"><table><tr><th>ክ/ጊዜ<th>ሰኞ<th>ማክሰኞ<th>ረቡዕ<th>ሐሙስ<th>ዓርብ</tr>${['2:30','3:10','3:50','5:00','5:40','7:20'].map((t,p)=>`<tr><th>${p+1}<br><small>${t}</small>${T.map(d=>`<td>${cell(d[p])}`).join('')}</tr>`).join('')}</table></div>`;
+}
+document.addEventListener('change',e=>{if(e.target.id==='pick'){pick=e.target.value;draw()}});
+function total(s){return s.m.reduce((a,b)=>a+(+b||0),0)}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ const d=b.dataset;if(!D||!(d.t||d.a||d.x||b.id==='ac'||b.id==='as'))return;const S=D.classes[D.cur];
+ if(d.t)tab=d.t;
+ else if(b.id==='ac'){const c=$('nc').value.trim();if(!c)return;D.classes[c]=D.classes[c]||[];D.cur=c}
+ else if(b.id==='as'){$('ns').value.split('\n').map(x=>x.trim()).filter(Boolean).forEach(name=>S.push({name,a:{},m:['','','','']}))}
+ else if(d.a)S[d.a].a[day]=!S[d.a].a[day];
+ else if(d.x){if(S[d.x].del)S.splice(d.x,1);else S[d.x].del=true}
+ save();draw();
+});
+document.addEventListener('change',e=>{
+ if(e.target.id==='sel'){D.cur=e.target.value;save();draw()}
+ if(e.target.id==='day'){day=e.target.value||today;draw()}
+});
+document.addEventListener('input',e=>{
+ const t=e.target,d=t.dataset;
+ if(d.m){const [i,j]=d.m.split(',').map(Number),s=D.classes[D.cur][i];if(t.value!==''&&(+t.value>max[j]||+t.value<0))t.value=Math.min(max[j],Math.max(0,+t.value));s.m[j]=t.value;$('t'+i).textContent=total(s);stats()}
+ else if(d.p)D.time[d.p]=t.value;
+ else if(t.id==='notes')D.notes=t.value;
+ else return;
+ save();
+});
+const graded=s=>s.m.some(v=>v!=='');
+const rankOf=(S,s)=>graded(s)?1+S.filter(o=>graded(o)&&total(o)>total(s)).length:'';
+const passOf=s=>s.m.every(v=>v!=='')?(total(s)>=50?'አልፏል':'አላለፈም'):'';
+function stats(){
+ const S=D.classes[D.cur]||[],g=S.filter(graded);if(!$('sum'))return;
+ S.forEach((s,i)=>{$('r'+i).textContent=rankOf(S,s);$('p'+i).textContent=passOf(s)});
+ $('sum').textContent=g.length?`አማካይ፦ ${(g.reduce((a,s)=>a+total(s),0)/g.length).toFixed(1)}፣ ከፍተኛ፦ ${Math.max(...g.map(total))}፣ ዝቅተኛ፦ ${Math.min(...g.map(total))}፣ ያለፉ፦ ${S.filter(s=>passOf(s)==='አልፏል').length}`:'ውጤት ሲያስገቡ ማጠቃለያው እዚህ ይታያል።';
+}
+let dl=null;const ready=(async()=>{try{dl=await window.claude?.use('downloads')}catch(e){}})();
+async function give(filename,data){await ready;try{if(dl)await dl.save({filename,data});else{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data]));a.download=filename;a.click()}}catch(e){alertLine('ፋይሉ አልወረደም')}}
+function alertLine(t){const el=$('msg')||$('sum');if(el)el.textContent=t}
+document.addEventListener('click',e=>{
+ if(e.target.id==='xl'){const S=D.classes[D.cur];
+  const rows=tab==='ውጤት'?[['ስም',...marks,'ድምር','ደረጃ','ሁኔታ'],...S.map(s=>[s.name,...s.m,graded(s)?total(s):'',rankOf(S,s),passOf(s)])]:[['ስም','ጠቅላላ ቀሪ','የቀሩባቸው ቀናት'],...S.map(s=>{const d=Object.keys(s.a).filter(k=>s.a[k]).sort();return[s.name,d.length,d.join(' ')]})];
+  give(`${D.cur}-${tab==='ውጤት'?'wutet':'megegnet'}.csv`,'\ufeff'+rows.map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(',')).join('\r\n'))}
+ if(e.target.id==='bk')give(`alhuda-backup-${today}.json`,JSON.stringify(KEY==='new-alhuda'?{...D,all:Object.fromEntries(Object.keys(localStorage).filter(k=>k.startsWith('new-alhuda')).map(k=>[k,localStorage.getItem(k)]))}:D));
+});
+document.addEventListener('change',async e=>{
+ if(e.target.id!=='rs'||!e.target.files[0])return;
+ try{const x=JSON.parse(await e.target.files[0].text());if(!x.classes)throw 0;if(x.all&&KEY==='new-alhuda')Object.entries(x.all).forEach(([k,v])=>{if(k.startsWith('new-alhuda'))localStorage.setItem(k,v)});delete x.all;D=x;save();draw();alertLine('ቅጂው ተመልሷል')}catch(err){alertLine('ይህ ትክክለኛ ቅጂ አይደለም')}
+});
+const KINDS=['የፈተና ጥያቄ','ወርክ ሺት','ሌሰን ፕላን','አኑዋል ፕላን'];
+const TPL={'የፈተና ጥያቄ':'ጥያቄ፦\nሀ)\nለ)\nሐ)\nመ)\nመልስ፦','ወርክ ሺት':'መመሪያ፦\n1.\n2.\n3.','ሌሰን ፕላን':'ቀን፦\nርዕስ፦\nዓላማ፦\nየመርጃ መሣሪያዎች፦\nመግቢያ (5 ደቂቃ)፦\nዋና ትምህርት (25 ደቂቃ)፦\nማጠቃለያ (10 ደቂቃ)፦\nምዘና፦','አኑዋል ፕላን':['መስከረም','ጥቅምት','ኅዳር','ታኅሣሥ','ጥር','የካቲት','መጋቢት','ሚያዝያ','ግንቦት','ሰኔ'].map(m=>m+'፦ ').join('\n')};
+let edit=-1,q='';
+const list=()=>{D.docs=D.docs||{};return D.docs[tab]=D.docs[tab]||[]};
+const items=()=>list().map((x,i)=>(x.t+x.c+x.b).toLowerCase().includes(q.toLowerCase())?`<tr><td>${esc(x.t)}<td>${esc(x.c)}<td><button data-e="${i}">ክፈት</button></tr>`:'').join('');
+function docsView(){
+ const x=list()[edit]||{t:'',c:'',b:TPL[tab]};
+ return `<h2>${tab}</h2><div class="row"><input id="dt" placeholder="ርዕስ" value="${esc(x.t)}"><input id="dc" placeholder="ክፍል / የትምህርት ዓይነት" value="${esc(x.c)}"></div><textarea id="db">${esc(x.b)}</textarea><div class="row"><button id="ds" class="on">አስቀምጥ</button><button id="dn">አዲስ</button>${edit>=0?'<button id="dd">አውርድ</button><button id="dx">አጥፋ</button>':''}</div><p id="msg"></p><div class="row"><input id="dq" placeholder="ፈልግ" value="${esc(q)}"></div><div class="wrap"><table id="dl">${items()}</table></div>`;
+}
+let sure=false;
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.t){edit=-1;q='';draw();return}
+ if(b.id!=='dx')sure=false;
+ if(b.dataset.e){edit=+b.dataset.e;draw()}
+ else if(b.id==='ds'){const x={t:$('dt').value.trim(),c:$('dc').value.trim(),b:$('db').value};if(!x.t){$('msg').textContent='ርዕስ ይጻፉ';return}if(edit<0)edit=list().push(x)-1;else list()[edit]=x;save();draw();$('msg').textContent='ተቀምጧል'}
+ else if(b.id==='dn'){edit=-1;draw()}
+ else if(b.id==='dd'){const x=list()[edit];give('new-alhuda-'+today+'.txt',x.t+'\n'+x.c+'\n\n'+x.b)}
+ else if(b.id==='dx'){if(!sure){sure=true;b.textContent='እርግጠኛ?';return}sure=false;list().splice(edit,1);edit=-1;save();draw()}
+ else if(b.id==='in')signIn();
+ else if(b.id==='out'){$('app').hidden=true;$('view').innerHTML='';D=null;edit=-1;gate()}
+});
+document.addEventListener('input',e=>{if(e.target.id==='dq'){q=e.target.value;$('dl').innerHTML=items()}});
+const users=()=>{try{return JSON.parse(localStorage.getItem('new-alhuda_users')||'{}')}catch(e){return{}}};
+const hash=t=>{let h=2166136261;for(const c of t)h=Math.imul(h^c.codePointAt(0),16777619);return h>>>0};
+function gate(){$('login').innerHTML='<h2>የመምህር መግቢያ</h2><p id="hint"></p><div class="row"><input id="un" placeholder="ስም"><input id="pw" type="password" inputmode="numeric" placeholder="ፒን (ቢያንስ 4 ቁጥር)"><button id="in" class="on">ግባ</button></div><p id="er"></p>';$('hint').textContent=Object.keys(users()).length?'ስምዎንና ኮድዎን ያስገቡ።':'መጀመሪያ አድሚኑ ስሙንና የሚፈልገውን ፒን ያስገባ።'}
+function signIn(){
+ const name=$('un').value.trim(),pin=$('pw').value,u=users();
+ if(!name||pin.length<4){$('er').textContent='ስምና ቢያንስ 4 ቁጥር ፒን ያስገቡ';return}
+ if(!u[name]){if(Object.keys(u).length){$('er').textContent='አልተመዘገቡም። አድሚኑን ያነጋግሩ።';return}u[name]={h:hash(name+pin),key:'new-alhuda'};saveUsers(u)}
+ else if(u[name].h!==hash(name+pin)){$('er').textContent='ፒኑ ትክክል አይደለም';return}
+ KEY=u[name].key;load();tab='መገኘት';$('login').innerHTML='';$('who').textContent=name;$('app').hidden=false;draw();
+}
+function saveUsers(u){try{localStorage.setItem('new-alhuda_users',JSON.stringify(u))}catch(e){}}
+function teachersView(){
+ const l=Object.entries(users()).filter(([n,x])=>x.key!=='new-alhuda');
+ return `<h2>መምህራን (${l.length})</h2><div class="row"><textarea id="tn" style="min-height:80px" placeholder="የመምህራን ስም፣ በየመስመሩ አንድ"></textarea><select id="tr" aria-label="ስም ጠሪ የሆነበት ክፍል">${roomOpts('')}</select><button id="ta" class="on">መዝግብና ኮድ ስጥ</button></div><div class="wrap"><table><tr><th>ስም<th>ኮድ<th>ስም ጠሪ<th></tr>${l.map(([n,x])=>`<tr><td>${esc(n)}<td>${esc(x.code||'—')}<td><select data-room="${esc(n)}">${roomOpts(x.room||'')}</select><td><button data-r="${esc(n)}">አጥፋ</button></tr>`).join('')}</table></div>`;
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b||KEY!=='new-alhuda')return;const u=users();
+ if(b.id==='ta'){$('tn').value.split('\n').map(x=>x.trim()).filter(Boolean).forEach(n=>{if(u[n])return;const code=String(100000+Math.floor(Math.random()*900000));u[n]={h:hash(n+code),code,key:'new-alhuda:'+n,room:$('tr').value}});saveUsers(u);draw()}
+ else if(b.dataset.r){if(b.textContent!=='እርግጠኛ?'){b.textContent='እርግጠኛ?';return}delete u[b.dataset.r];saveUsers(u);draw()}
+});
+function idb(mode,fn){return new Promise((ok,no)=>{const o=indexedDB.open('new-alhuda-files',1);o.onupgradeneeded=()=>o.result.createObjectStore('f',{keyPath:'id',autoIncrement:true});o.onerror=()=>no(o.error);o.onsuccess=()=>{const t=o.result.transaction('f',mode),r=fn(t.objectStore('f'));t.oncomplete=()=>{o.result.close();ok(r.result)};t.onerror=t.onabort=()=>{o.result.close();no(t.error)}}})}
+async function showFiles(){
+ $('view').insertAdjacentHTML('beforeend','<h3>ፋይሎች</h3><div class="row"><input type="file" id="up" multiple accept=".pdf,.docx,.xlsx,.pptx,.txt,.png,.jpg,.jpeg"></div><div class="wrap"><table id="fl"></table></div>');
+ const t=$('fl'),kind=tab;
+ try{const all=await idb('readonly',s=>s.getAll());
+  t.innerHTML=all.filter(f=>f.kind===kind&&(KEY==='new-alhuda'||f.key===KEY)).map(f=>`<tr><td>${esc(f.name)}<td>${esc(f.by)}<td><button data-f="${f.id}">አውርድ</button><td><button data-fx="${f.id}">አጥፋ</button></tr>`).join('');
+ }catch(e){t.innerHTML='<tr><td>ይህ ብሮውዘር ፋይል ማስቀመጥ አይችልም</tr>'}
+}
+document.addEventListener('change',async e=>{
+ if(e.target.id!=='up')return;const kind=tab,key=KEY,by=$('who').textContent;
+ try{for(const f of e.target.files){if(f.size>15e6){$('msg').textContent='ከ15MB በላይ የሆነ ፋይል አይገባም';continue}await idb('readwrite',s=>s.add({kind,key,by,name:f.name,blob:f}))}draw()}catch(err){$('msg').textContent='ፋይሉ አልተቀመጠም'}
+});
+document.addEventListener('click',async e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.f){const f=await idb('readonly',s=>s.get(+b.dataset.f));give(f.name,f.blob)}
+ else if(b.dataset.fx){if(b.textContent!=='እርግጠኛ?'){b.textContent='እርግጠኛ?';return}await idb('readwrite',s=>s.delete(+b.dataset.fx));draw()}
+});
+const ecMonth=k=>{const [y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d,12).toLocaleDateString('am-ET-u-ca-ethiopic',{year:'numeric',month:'long'})};
+let mon='';
+function report(){return (D.classes[D.cur]||[]).map(s=>{const d=Object.keys(s.a).filter(k=>s.a[k]&&ecMonth(k)===mon).sort();return[s.name,d.length,d]}).filter(r=>r[1]).sort((a,b)=>b[1]-a[1])}
+function monthly(){
+ if(!(D.classes[D.cur]||[]).length)return;
+ const months=[...new Set([today,...D.classes[D.cur].flatMap(s=>Object.keys(s.a).filter(k=>s.a[k]))].sort().reverse().map(ecMonth))];
+ if(!months.includes(mon))mon=months[0];
+ const r=report();
+ $('view').insertAdjacentHTML('beforeend',`<h3>የወር ቀሪ ሪፖርት</h3><div class="row"><select id="mon" aria-label="ወር">${months.map(m=>`<option ${m===mon?'selected':''}>${m}</option>`).join('')}</select><button id="mx">ሪፖርቱን አውርድ</button></div>`+(r.length?`<div class="wrap"><table><tr><th>ስም<th>ቀሪ ቀናት</tr>${r.map(x=>`<tr><td>${esc(x[0])}<td>${x[1]}</tr>`).join('')}</table></div>`:'<p>በዚህ ወር ቀሪ የለም።</p>'));
+}
+document.addEventListener('change',e=>{if(e.target.id==='mon'){mon=e.target.value;draw()}});
+document.addEventListener('click',e=>{
+ if(e.target.id!=='mx')return;
+ give(`${D.cur}-keri-report.csv`,'\ufeff'+[['ስም','ቀሪ ብዛት ('+mon+')','ቀናት'],...report().map(r=>[r[0],r[1],r[2].join(' ')])].map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(',')).join('\r\n'));
+});
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
+const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let st='',parent=null,aq='';
+const thread=id=>(get('new-alhuda_msgs',{})[id]||[]).map(m=>`<div class="msg"><small><b>${esc(m.by)}</b> · ${esc(m.d)}</small><br>${esc(m.t)}</div>`).join('')||'<p>ገና መልእክት የለም።</p>';
+const writer='<textarea id="mt" style="min-height:80px" placeholder="መልእክት ይጻፉ"></textarea><div class="row"><button id="ms" class="on">ላክ</button></div>';
+const codeOf=id=>Object.entries(get('new-alhuda_parents',{})).find(x=>x[1]===id)?.[0];
+function giveCode(id){if(codeOf(id))return;const p=get('new-alhuda_parents',{});let c;do c=String(100000+Math.floor(Math.random()*900000));while(p[c]);p[c]=id;put('new-alhuda_parents',p)}
+function commView(){
+ const S=D.classes[D.cur]||[];if(!S.some(s=>D.cur+'|'+s.name===st))st=S.length?D.cur+'|'+S[0].name:'';
+ const head=`<h2>ተግባቦት ደብተር</h2><div class="row"><select id="sel">${Object.keys(D.classes).sort().map(c=>`<option ${c===D.cur?'selected':''}>${esc(c)}</option>`).join('')}</select>`;
+ if(!st)return head+'</div><p>በዚህ ክፍል ተማሪ የለም።</p>';
+ return head+`<select id="st">${S.map(s=>`<option value="${esc(D.cur+'|'+s.name)}" ${D.cur+'|'+s.name===st?'selected':''}>${esc(s.name)}</option>`).join('')}</select></div><p>የወላጅ ኮድ፦ <b>${codeOf(st)||'ገና አልተሰጠም'}</b></p><div class="row"><button id="pc">ለዚህ ወላጅ ኮድ ስጥ</button><button id="pa">ለክፍሉ ሁሉ ኮድ ስጥና አውርድ</button></div>${thread(st)}${writer}`;
+}
+const BASE=[['مَدْرَسَة','ትምህርት ቤት'],['مُعَلِّم','መምህር'],['طَالِب','ተማሪ'],['فَصْل','ክፍል'],['كِتَاب','መጽሐፍ'],['قَلَم','እስክሪብቶ'],['دَفْتَر','ደብተር'],['دَرْس','ትምህርት'],['سُؤَال','ጥያቄ'],['جَوَاب','መልስ'],['اِمْتِحَان','ፈተና'],['أَب','አባት'],['أُمّ','እናት'],['أَخ','ወንድም'],['أُخْت','እህት'],['بَيْت','ቤት'],['مَاء','ውኃ'],['خُبْز','ዳቦ'],['يَوْم','ቀን'],['شَمْس','ፀሐይ'],['قَمَر','ጨረቃ'],['بَاب','በር'],['كَبِير','ትልቅ'],['صَغِير','ትንሽ'],['شُكْرًا','አመሰግናለሁ']];
+const bare=t=>t.replace(/[\u064B-\u0652]/g,'').toLowerCase();
+const arRows=()=>[...BASE,...get('new-alhuda_ar',[])].filter(w=>bare(w.join(' ')).includes(bare(aq))).map(w=>`<tr><td dir="rtl" lang="ar" style="font-size:1.4rem">${esc(w[0])}<td>${esc(w[1])}</tr>`).join('');
+function arView(){return `<h2>የዐረብኛ ቃላት ፍቺ</h2><div class="row"><input id="aq" placeholder="በዐረብኛ ወይም በአማርኛ ፈልግ" value="${esc(aq)}"></div>${parent?'':'<div class="row"><input id="aw" dir="rtl" placeholder="كلمة"><input id="am" placeholder="ፍቺ"><button id="aa">ጨምር</button></div>'}<div class="wrap"><table id="at">${arRows()}</table></div>`}
+function parentView(){
+ const [c,name]=parent.split('|');
+ const res=Object.entries(users()).map(([t,u])=>{const s=get(u.key,{classes:{}}).classes[c]?.find(x=>x.name===name);return s&&s.m.some(v=>v!=='')?`<tr><td>${esc(t)}${s.m.map(v=>`<td>${esc(v)}`).join('')}<td>${total(s)}</tr>`:''}).join('');
+ $('login').innerHTML=`<div class="row"><b>${esc(name)} (${esc(c)})</b><button id="po">ውጣ</button></div><h2>ውጤት</h2>${res?`<div class="wrap"><table><tr><th>መምህር${marks.map(m=>`<th>${m}`).join('')}<th>ድምር</tr>${res}</table></div>`:'<p>ገና ውጤት አልገባም።</p>'}<h2>ተግባቦት ደብተር</h2>${thread(parent)}${writer}${arView()}`;
+}
+const g0=gate;gate=function(){parent=null;g0();$('login').insertAdjacentHTML('beforeend','<h2>የወላጅ መግቢያ</h2><div class="row"><input id="pk" inputmode="numeric" placeholder="የወላጅ ኮድ"><button id="pi" class="on">ግባ</button></div><p id="pe"></p>')};
+document.addEventListener('click',e=>{
+ const i=e.target.id;
+ if(i==='pi'){const id=get('new-alhuda_parents',{})[$('pk').value.trim()];if(!id){$('pe').textContent='ኮዱ ትክክል አይደለም';return}parent=id;parentView()}
+ else if(i==='po')gate();
+ else if(i==='pc'){giveCode(st);draw()}
+ else if(i==='pa'){const S=D.classes[D.cur];S.forEach(s=>giveCode(D.cur+'|'+s.name));give(D.cur+'-welaj-code.csv','\ufeff'+S.map(s=>`"${s.name.replace(/"/g,'""')}",${codeOf(D.cur+'|'+s.name)}`).join('\r\n'));draw()}
+ else if(i==='ms'){const t=$('mt').value.trim(),id=parent||st;if(!t)return;const m=get('new-alhuda_msgs',{});(m[id]=m[id]||[]).push({by:parent?'ወላጅ':$('who').textContent,d:today,t});put('new-alhuda_msgs',m);parent?parentView():draw()}
+ else if(i==='aa'){const a=$('aw').value.trim(),b=$('am').value.trim();if(!a||!b)return;put('new-alhuda_ar',[...get('new-alhuda_ar',[]),[a,b]]);draw()}
+});
+document.addEventListener('change',e=>{if(e.target.id==='st'){st=e.target.value;draw()}});
+document.addEventListener('input',e=>{if(e.target.id==='aq'){aq=e.target.value;$('at').innerHTML=arRows()}});
+const sent=c=>get('new-alhuda_sent',{})[c]||{};
+const sendRow=()=>'<h3>ለስም ጠሪ ላክ</h3><div class="row"><input id="sub" placeholder="የትምህርት ዓይነት"><select id="om"><option value="100">ከ100</option><option value="50">ከ50</option></select><button id="sd" class="on">ላክ</button></div><p id="sm"></p>';
+function sumData(c){
+ const d=sent(c),subs=Object.keys(d),names=[...new Set(subs.flatMap(k=>Object.keys(d[k].s)))];
+ const rows=names.map(n=>{const v=subs.map(k=>d[k].s[n]??'');return{n,v,sum:v.reduce((a,x)=>a+(+x||0),0),pct:subs.reduce((a,k)=>a+(n in d[k].s?d[k].s[n]/d[k].max*100:0),0)/subs.filter(k=>n in d[k].s).length}});
+ rows.forEach(r=>r.rank=1+rows.filter(o=>o.pct>r.pct).length);
+ return{head:['ስም',...subs.map(k=>k+' /'+d[k].max),'ድምር','አማካይ %','ደረጃ'],rows:rows.sort((a,b)=>a.rank-b.rank).map(r=>[r.n,...r.v,r.sum,r.pct.toFixed(1),r.rank])};
+}
+function sumView(){
+ const rm=roomOf();if(rm)D.cur=rm;const t=sumData(D.cur);
+ return `<h2>የክፍል ማጠቃለያ</h2><div class="row"><select id="sel" ${rm?'disabled':''}>${Object.keys(D.classes).sort().map(c=>`<option ${c===D.cur?'selected':''}>${esc(c)}</option>`).join('')}</select><button id="sx">አውርድ</button></div>`+(t.rows.length?`<div class="wrap"><table><tr>${t.head.map(x=>`<th>${esc(x)}`).join('')}</tr>${t.rows.map(r=>`<tr>${r.map(x=>`<td>${esc(x)}`).join('')}</tr>`).join('')}</table></div>`:'<p>ገና የተላከ ውጤት የለም።</p>');
+}
+document.addEventListener('click',e=>{
+ if(e.target.id==='sd'){const sub=$('sub').value.trim(),max=+$('om').value;if(!sub){$('sm').textContent='የትምህርቱን ስም ይጻፉ';return}
+  const s=Object.fromEntries((D.classes[D.cur]||[]).filter(x=>x.m.every(v=>v!=='')).map(x=>[x.name,total(x)*max/100])),n=Object.keys(s).length;
+  if(!n){$('sm').textContent='አራቱም ውጤት የተሞላለት ተማሪ የለም';return}
+  const all=get('new-alhuda_sent',{});(all[D.cur]=all[D.cur]||{})[sub]={max,by:$('who').textContent,s};put('new-alhuda_sent',all);$('sm').textContent=`የ${n} ተማሪ ውጤት ተልኳል`}
+ if(e.target.id==='sx'){const t=sumData(D.cur);give(D.cur+'-matekaleya.csv','\ufeff'+[t.head,...t.rows].map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(',')).join('\r\n'))}
+});
+const p0=parentView;parentView=function(){p0();
+ const [c,name]=parent.split('|'),hr=Object.entries(users()).filter(([n,u])=>u.room===c);
+ const days=[...new Set(hr.flatMap(([n,u])=>{const s=get(u.key,{classes:{}}).classes[c]?.find(x=>x.name===name);return s?Object.keys(s.a).filter(k=>s.a[k]):[]}))].sort();
+ const sc=Object.entries(sent(c)).filter(([k,v])=>name in v.s).map(([k,v])=>`<tr><td>${esc(k)}<td>${v.s[name]} / ${v.max}</tr>`).join('');
+ $('login').firstElementChild.insertAdjacentHTML('afterend',`<h2>ክትትል</h2><p>ስም ጠሪ፦ <b>${esc(hr.map(x=>x[0]).join(', ')||'አልተመደበም')}</b></p><p>ቀሪ ቀናት፦ ${days.length}${days.length?' ('+days.map(k=>ecMonth(k)+' · '+k).join('፣ ')+')':''}</p><p>ለስም ጠሪው ለመጻፍ ከታች ያለውን የተግባቦት ደብተር ይጠቀሙ።</p>${sc?`<table>${sc}</table>`:''}`);
+};
+const c0=commView;commView=function(){const rm=roomOf()||D.cur,h=c0();const w=Object.entries(get('new-alhuda_msgs',{})).filter(([id,m])=>id.startsWith(rm+'|')&&m.at(-1).by==='ወላጅ').map(x=>x[0].split('|')[1]);return (w.length?`<p><b>መልስ የሚጠብቁ (${esc(rm)})፦</b> ${esc(w.join('፣ '))}</p>`:'')+h};
+gate();
+</script>
+</body>
+</html>
