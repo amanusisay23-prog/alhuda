@@ -335,6 +335,12 @@ const d1=draw;draw=function(){
 };
 document.addEventListener('change',e=>{const k=e.target.dataset.k;if(k===undefined)return;const [i,j]=k.split(',').map(Number),n=D.classes[D.cur][i].name,day=(D.daily=D.daily||{})[today]=D.daily[today]||{};(day[n]=day[n]||[])[j]=e.target.checked;save()});
 document.addEventListener('click',e=>{if(e.target.id!=='kx')return;const day=(D.daily||{})[today]||{};give(D.cur+'-kitil-'+today+'.csv','\ufeff'+[['ስም',...DUTY],...D.classes[D.cur].map(x=>[x.name,...DUTY.map((_,j)=>(day[x.name]||[])[j]?'✓':'')])].map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(',')).join('\r\n'))});
+const ABOUT=[['🌟 ራዕይ',['በዕውቀት የበለጸጉ፣ በመልካም ሥነ-ምግባር የታነጹና ለማኅበረሰባቸው የሚጠቅሙ ብቁ ዜጎችን የሚያፈራ ተመራጭ አካዳሚ መሆን።']],
+['🎯 ተልዕኮ',['ጥራት ያለው ትምህርት ደህንነቱ በተጠበቀና አነቃቂ አካባቢ መስጠት።','ዕውቀትን ከመልካም ሥነ-ምግባር ጋር አጣምሮ ማስተማር።','ወላጆችን፣ መምህራንንና ማኅበረሰቡን በተማሪዎች ዕድገት ማሳተፍ።']],
+['📌 ዓላማዎች',['የተማሪዎችን የትምህርት ውጤት ያለማቋረጥ ማሻሻል።','በአማርኛ፣ በእንግሊዝኛና በዐረብኛ የቋንቋ ክህሎትን ማዳበር።','በሳይንስ፣ በሒሳብና በቴክኖሎጂ ብቁ ማድረግ።','በሥነ-ጥበብ፣ በትወናና በስፖርት ተሰጥዖን ማውጣት።','የመምህራንን ሙያዊ አቅም ማጎልበት።']],
+['🤝 እሴቶች',['ታማኝነት','መከባበር','ኃላፊነት','ንጽሕናና ሥርዓት','ትብብር','ትጋት']],
+['👨‍👩‍👧 ከወላጆች ጋር',['የልጅዎን ቀሪና ውጤት መከታተል።','ከስም ጠሪ መምህር ጋር በተግባቦት ደብተር መነጋገር።']]];
+const g1=gate;gate=function(){g1();$('login').insertAdjacentHTML('beforeend','<h2>ስለ አካዳሚያችን</h2>'+ABOUT.map(([t,l])=>`<h3>${t}</h3><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul>`).join(''))};
 gate();
 </script>
 </body>
