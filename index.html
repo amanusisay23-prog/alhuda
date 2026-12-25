@@ -113,7 +113,7 @@ let me,role,tab,students=[],seq=0;
 const n=new Date(),today=[n.getFullYear(),n.getMonth()+1,n.getDate()].map(x=>String(x).padStart(2,'0')).join('-');
 let day=today,sub='';
 const sid=(c,s)=>c+'|'+s,cur=()=>$('cls').value,kid=()=>sid(cur(),$('stu').value);
-const W=[20,20,20,40],H=['ፈተና1','ፈተና2','ተግባር','ማጠቃለያ'],KINDS=['የፈተና ጥያቄ','ወርክ ሺት','ሌሰን ፕላን','አኑዋል ፕላን','ማስታወሻ'];
+const SUBS=['አማርኛ','እንግሊዝኛ','ሒሳብ','አካባቢ ሳይንስ','አጠቃላይ ሳይንስ','ማኅበራዊ ሳይንስ','የዜግነት ትምህርት','ግብረ ገብ','ዐረብኛ','IT','PVA','CTE','ስፖርት'],W=[20,20,20,40],H=['ፈተና1','ፈተና2','ተግባር','ማጠቃለያ'],KINDS=['የፈተና ጥያቄ','ወርክ ሺት','ሌሰን ፕላን','አኑዋል ፕላን','ማስታወሻ'];
 const table=(h,r)=>`<div style="overflow-x:auto"><table><tr>${h.map(x=>`<th>${esc(x)}`).join('')}</tr>${r.join('')}</table></div>`;
 const opts=a=>a.map(x=>`<option>${esc(x)}</option>`).join('');
 const ec=d=>new Date(d+'T12:00').toLocaleDateString('am-ET-u-ca-ethiopic',{year:'numeric',month:'long'});
@@ -144,18 +144,19 @@ async function draw(){
   else if(tab==='ፕሮግራም')h=school();
   else if(role==='parent'){
    const x=(await getDoc(doc(db,'kids',me.sid))).data()||{};
-   if(tab==='ውጤት'){const m=await marks(me.sid);h=m.length?table(['ትምህርት','መምህር',...H,'ድምር'],m.map(r=>`<tr><td>${esc(r.s)}<td>${esc(r.by||'')}${r.m.map(a=>`<td>${esc(a)}`).join('')}<td>${esc(r.total)} (${esc(r.score??r.total)}/${r.om||100})</tr>`)):'<p>ገና ውጤት አልገባም።</p>'}
+   if(tab==='ውጤት'){const m=await marks(me.sid);h=m.length?table(['ትምህርት','መምህር',...H,'ድምር'],m.map(r=>`<tr><td>${esc(r.s)}<td>${esc(r.by||'')}${r.m.map(a=>`<td>${esc(a)}`).join('')}<td>${esc(r.total)} (${esc(r.score??r.total)}/${r.om||100})</tr>`))+`<p><b>ድምር፦ ${+m.reduce((t,r)=>t+(r.score??r.total),0).toFixed(1)} · አማካይ፦ ${(m.reduce((t,r)=>t+r.total,0)/m.length).toFixed(1)}%</b></p>`:'<p>ገና ውጤት አልገባም።</p>'}
    else if(tab==='ቀሪ'){const a=(x.absent||[]).sort();h=`<p>የቀረበት ቀን፦ <b>${a.length}</b></p>`+a.map(d=>`<p>${ec(d)} · ${d}</p>`).join('')}
    else h=await thread(me.sid)+writer;
   }
   else if(tab==='መገኘት'){const a=(await getDoc(doc(db,'classes',cur(),'attendance',day))).data()?.absent||[];
    h=`<input id="day" type="date" value="${day}"><p>ተማሪ ${students.length}፣ ቀሪ ${students.filter(s=>a.includes(s)).length}</p><ul>${students.map((s,i)=>`<li>${esc(s)}<button data-a="${i}" data-on="${a.includes(s)?1:''}" class="${a.includes(s)?'ab':''}">${a.includes(s)?'ቀሪ':'ተገኝቷል'}</button></li>`).join('')}</ul><textarea id="names" rows="3" placeholder="አዲስ ተማሪዎች፣ በየመስመሩ አንድ"></textarea><button id="add">ተማሪ ጨምር</button><br><button id="xa">የወሩን ቀሪ ወደ ኤክሴል</button>`}
-  else if(tab==='ውጤት'){h=`<input id="sub" placeholder="የትምህርት ዓይነት" value="${esc(sub)}"><button id="open">ክፈት</button>`;
+  else if(tab==='ውጤት'){h=`<input id="sub" list="subs" placeholder="የትምህርት ዓይነት" value="${esc(sub)}"><datalist id="subs">${opts(SUBS)}</datalist><button id="open">ክፈት</button>`;
    if(sub){const r=await Promise.all(students.map(s=>getDoc(doc(db,'kids',sid(cur(),s),'marks',sub))));
-    h+=table(['ስም',...H.map((x,j)=>x+' /'+W[j])],students.map((s,i)=>`<tr><td>${esc(s)}${W.map((w,j)=>`<td><input type="number" min="0" max="${w}" style="width:60px" data-m="${i}" value="${esc(r[i].data()?.m[j]??'')}">`).join('')}</tr>`))+`<p>ለስም ጠሪ የሚተላለፈው፦ <select id="om"><option value="100">ከ100</option><option value="50" ${r.some(x=>x.data()?.om===50)?'selected':''}>ከ50</option></select></p><button id="save">አስቀምጥና ላክ</button>`+xl}}
-  else if(tab==='ማጠቃለያ'){const r=await Promise.all(students.map(async s=>{const id=sid(cur(),s),m=await marks(id),a=(await getDoc(doc(db,'kids',id))).data()?.absent||[];return{s,m,a:a.length,avg:m.length?m.reduce((t,x)=>t+x.total,0)/m.length:0}}));
+    h+=table(['ስም',...H.map((x,j)=>x+' /'+W[j])],students.map((s,i)=>`<tr><td>${esc(s)}${W.map((w,j)=>`<td><input type="number" min="0" max="${w}" style="width:60px" data-m="${i}" value="${esc(r[i].data()?.m[j]??'')}">`).join('')}</tr>`))+`<p>ለስም ጠሪ የሚተላለፈው፦ <select id="om"><option value="100">ከ100</option><option value="50" ${r.some(x=>x.data()?.om===50)?'selected':''}>ከ50</option></select></p><button id="save">አስቀምጥና ላክ</button>`+xl;
+    if(role!=='admin'&&r.some(x=>x.data()&&x.data().uid&&x.data().uid!==auth.currentUser.uid))h=h.replaceAll('type="number"','disabled type="number"').replace(/<p>ለስም[\s\S]*?<button id="save">.*?<\/button>/,'<p><b>ይህን ትምህርት ያስገባው ሌላ መምህር ነው፤ መቀየር አይችሉም።</b></p>')}}
+  else if(tab==='ማጠቃለያ'){const r=await Promise.all(students.map(async s=>{const id=sid(cur(),s),m=await marks(id),a=(await getDoc(doc(db,'kids',id))).data()?.absent||[];return{s,m,a:a.length,sum:m.reduce((t,x)=>t+(x.score??x.total),0),avg:m.length?m.reduce((t,x)=>t+x.total,0)/m.length:0}}));
    const subs=[...new Set(r.flatMap(x=>x.m.map(y=>y.s)))];r.sort((a,b)=>b.avg-a.avg);
-   h=table(['ደረጃ','ስም',...subs,'አማካይ','ቀሪ'],r.map((x,i)=>`<tr><td>${x.m.length?i+1:''}<td>${esc(x.s)}${subs.map(k=>`<td>${esc((y=>y?(y.score??y.total)+'/'+(y.om||100):'')(x.m.find(y=>y.s===k)))}`).join('')}<td>${x.avg.toFixed(1)}<td>${x.a}</tr>`))+xl}
+   h=table(['ደረጃ','ስም',...subs,'ድምር','አማካይ %','ቀሪ'],r.map((x,i)=>`<tr><td>${x.m.length?1+r.filter(o=>o.avg>x.avg).length:''}<td>${esc(x.s)}${subs.map(k=>`<td>${esc((y=>y?(y.score??y.total)+'/'+(y.om||100):'')(x.m.find(y=>y.s===k)))}`).join('')}<td>${x.m.length?+x.sum.toFixed(1):''}<td>${x.avg.toFixed(1)}<td>${x.a}</tr>`))+xl}
   else if(tab==='ተግባቦት')h=students.length?await thread(kid())+writer:'<p>ተማሪ የለም።</p>';
   else if(tab==='ማህደር'){own=own||auth.currentUser.uid;
    const [q,f,t]=await Promise.all([getDocs(collection(db,'docs',own,'items')),getDocs(files()),role==='admin'?getDocs(collection(db,'staff')):null]);
@@ -203,7 +204,7 @@ $('view').onclick=async e=>{
   else if(b.id==='xa'){const m=ec(day),r=await Promise.all(students.map(async x=>{const a=((await getDoc(doc(db,'kids',sid(c,x)))).data()?.absent||[]).filter(d=>ec(d)===m).sort();return[x,a.length,a.join(' ')]}));csv(c+'-keri.csv',[['ስም','ቀሪ ('+m+')','ቀናት'],...r]);return}
   else if(d.get){const ref=doc(files(),d.get),info=(await getDoc(ref)).data();let u='';for(let i=0;i<info.n;i++)u+=(await getDoc(doc(ref,'p',String(i)))).data().d;save(info.name,await(await fetch(u)).blob());return}
   else if(b.id==='open'){sub=$('sub').value.replace(/\//g,' ').trim()}
-  else if(b.id==='save'){const all=[...$('view').querySelectorAll('[data-m]')];for(let i=0;i<students.length;i++){const m=all.filter(x=>+x.dataset.m===i).map((x,j)=>x.value===''?'':Math.min(W[j],Math.max(0,+x.value)));if(m.some(x=>x!==''))await setDoc(doc(db,'kids',sid(c,students[i]),'marks',sub),{m,total:m.reduce((a,x)=>a+Number(x),0),om:+$('om').value,score:m.reduce((a,x)=>a+Number(x),0)*$('om').value/100,by:me.name})}await draw();return say('ተቀምጧል')}
+  else if(b.id==='save'){const all=[...$('view').querySelectorAll('[data-m]')];for(let i=0;i<students.length;i++){const m=all.filter(x=>+x.dataset.m===i).map((x,j)=>x.value===''?'':Math.min(W[j],Math.max(0,+x.value)));if(m.some(x=>x!=='')){const ref=doc(db,'kids',sid(c,students[i]),'marks',sub),old=(await getDoc(ref)).data(),keep=role==='admin'&&old?.uid;await setDoc(ref,{uid:keep?old.uid:auth.currentUser.uid,m,total:m.reduce((a,x)=>a+Number(x),0),om:+$('om').value,score:m.reduce((a,x)=>a+Number(x),0)*$('om').value/100,by:keep?old.by:me.name})}}await draw();return say('ተቀምጧል')}
   else if(b.id==='send'){const t=$('mt').value.trim();if(!t)return;await addDoc(collection(db,'kids',role==='parent'?me.sid:kid(),'msg'),{by:role==='parent'?'ወላጅ':me.name,parent:role==='parent',t,at:Date.now()})}
   else if(b.id==='keep'){const title=$('tt').value.trim();if(!title)return say('ርዕስ ይጻፉ');await addDoc(collection(db,'docs',own,'items'),{kind:$('kind').value,title,body:$('bd').value})}
   else if(b.id==='mk'){const name=$('tn').value.trim(),classes=[...$('tc').selectedOptions].map(o=>o.value);if(!name||!classes.length)return say('ስምና ክፍል ያስገቡ');b.disabled=true;const t=await account('t','staff',{name,classes});$('code').innerHTML=esc(name)+'፦ '+t;b.disabled=false;return}
