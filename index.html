@@ -233,4 +233,74 @@ $('view').onclick=async e=>{
   draw();
  }catch(x){b.disabled=false;fail(x)}
 };
+const MORE=['ፎቶዎች','English','ሒሳብ ልምምድ'];
+const EN=`school|ትምህርት ቤት
+teacher|መምህር
+student|ተማሪ
+book|መጽሐፍ
+pen|እስክሪብቶ
+classroom|የመማሪያ ክፍል
+homework|የቤት ሥራ
+exam|ፈተና
+question|ጥያቄ
+answer|መልስ
+mother|እናት
+father|አባት
+brother|ወንድም
+sister|እህት
+water|ውሃ
+food|ምግብ
+house|ቤት
+friend|ጓደኛ
+morning|ጠዋት
+night|ምሽት
+today|ዛሬ
+tomorrow|ነገ
+read|ማንበብ
+write|መጻፍ
+listen|ማዳመጥ
+speak|መናገር
+clean|ንጹሕ
+happy|ደስተኛ`.split('\n').map(x=>x.split('|'));
+const SAY=`Good morning, teacher.|እንደምን አደሩ መምህር።
+How are you?|እንዴት ነህ?
+I am fine, thank you.|ደህና ነኝ፣ አመሰግናለሁ።
+My name is Ahmed.|ስሜ አሕመድ ነው።
+What is your name?|ስምህ ማን ነው?
+May I come in?|ልግባ?
+May I go out?|ልውጣ?
+I do not understand.|አልገባኝም።
+Please repeat that.|እባክዎ ይድገሙት።
+I like my school.|ትምህርት ቤቴን እወዳለሁ።`.split('\n').map(x=>x.split('|'));
+let op='+',q=null,ok=0,total=0;
+const rn=n=>1+Math.floor(Math.random()*n);
+function newQ(){let a=rn(op==='×'||op==='÷'?12:50),b=rn(op==='×'||op==='÷'?12:50);if(op==='−'&&b>a)[a,b]=[b,a];if(op==='÷')a*=b;q={t:`${a} ${op} ${b}`,r:op==='+'?a+b:op==='−'?a-b:op==='×'?a*b:a/b}}
+const shrink=f=>new Promise((res,rej)=>{const i=new Image();i.onload=()=>{const k=Math.min(1,1000/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(i.src);res(c.toDataURL('image/jpeg',.7))};i.onerror=rej;i.src=URL.createObjectURL(f)});
+const d2=draw;
+draw=async function(){
+ await d2();
+ $('nav').insertAdjacentHTML('beforeend',MORE.map(t=>`<button data-t="${t}" class="${t===tab?'ab':''}">${t}</button>`).join(''));
+ if(!MORE.includes(tab))return;
+ $('pick').hidden=true;const v=$('view'),mine=tab;let h='';
+ if(tab==='ፎቶዎች'){try{const g=await getDocs(collection(db,'gallery'));
+   h='<h2>የትምህርት ቤታችን ፎቶዎች</h2>'+(role==='admin'?'<input type="file" id="ph" accept="image/*" multiple>':'')+(g.docs.map(d=>`<img src="${d.data().d}" alt="የትምህርት ቤት ፎቶ" style="width:100%;border-radius:14px;margin:6px 0">`+(role==='admin'?`<button data-ph="${d.id}">አጥፋ</button>`:'')).join('')||'<p>ገና ፎቶ አልተጫነም።</p>')}catch(e){return fail(e)}}
+ else if(tab==='English'){const row=(a,m)=>`<tr><td lang="en">${a}<td>${m}<td><button data-en="${a}" aria-label="አዳምጥ">🔊</button><button data-mic="${a}" aria-label="ተናገር">🎤</button></tr>`;
+   h='<h2>English</h2><p>🔊 አዳምጥ፤ ከዚያ 🎤 ነክተህ ተናገር።</p><p id="heard" role="status"></p><h3>Speaking</h3>'+table(['Sentence','ትርጉም',''],SAY.map(x=>row(...x)))+'<h3>Words</h3>'+table(['Word','ትርጉም',''],EN.map(x=>row(...x)))}
+ else{if(!q)newQ();h=`<h2>የሒሳብ ስሌት ልምምድ</h2>${['+','−','×','÷'].map(o=>`<button data-op="${o}" class="${o===op?'ab':''}">${o}</button>`).join('')}<p style="font-size:2rem">${q.t} = ?</p><input id="ans" type="number" inputmode="numeric"><button id="chk">መልስ</button><p id="res" role="status"></p><p>ነጥብ፦ ${ok} / ${total}</p>`}
+ if(tab===mine)v.innerHTML=h;
+};
+$('view').addEventListener('click',async e=>{
+ const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.en){const u=new SpeechSynthesisUtterance(d.en);u.lang='en-US';u.rate=.8;speechSynthesis.speak(u)}
+ else if(d.mic){const R=window.SpeechRecognition||window.webkitSpeechRecognition,out=$('heard');if(!R){out.textContent='ይህ ስልክ ድምፅ መለየት አይችልም';return}
+  const r=new R(),norm=t=>t.toLowerCase().replace(/[^a-z ]/g,'').trim();r.lang='en-US';out.textContent='እየሰማሁ ነው…';
+  r.onresult=x=>{const t=x.results[0][0].transcript;out.textContent=(norm(t)===norm(d.mic)?'✅ በጣም ጥሩ፦ ':'🔁 እንደገና ሞክር፤ የሰማሁት፦ ')+t};r.onerror=()=>out.textContent='አልሰማሁም፤ ማይክሮፎን ይፍቀዱ';r.start();out.scrollIntoView({block:'center'})}
+ else if(d.op){op=d.op;newQ();draw()}
+ else if(b.id==='chk'){const x=$('ans').value;if(x==='')return;total++;const right=+x===q.r,msg=right?'✅ ትክክል!':`❌ መልሱ ${q.r} ነው`;if(right)ok++;newQ();await draw();$('res').textContent=msg}
+ else if(d.ph){if(b.textContent!=='እርግጠኛ?'){b.textContent='እርግጠኛ?';return}await deleteDoc(doc(db,'gallery',d.ph)).catch(fail);draw()}
+});
+$('view').addEventListener('change',async e=>{
+ if(e.target.id!=='ph')return;say('ፎቶ በመጫን ላይ…');
+ try{for(const f of e.target.files)await addDoc(collection(db,'gallery'),{d:await shrink(f),at:Date.now()});await draw();say('ፎቶዎቹ ተጭነዋል')}catch(x){fail(x)}
+});
 </script></body></html>
